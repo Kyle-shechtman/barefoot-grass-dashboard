@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "env": {
+    "REALGREEN_API_KEY": "@realgreen_api_key",
+    "REALGREEN_BASE_URL": "@realgreen_base_url"
+  }
+}
