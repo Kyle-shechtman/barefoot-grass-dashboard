@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import SalesCancelsSection from './components/SalesCancelsSection';
 import CancelReasonSection from './components/CancelReasonSection';
+import ProductionTechSection from './components/ProductionTechSection';
 import LoadingState from './components/common/LoadingState';
 import ErrorState from './components/common/ErrorState';
 import { SalesCancelsData } from '@/lib/types';
@@ -91,6 +92,9 @@ export default function Dashboard() {
 
           {/* Cancel Reason Section */}
           <CancelReasonSection />
+
+          {/* Production by Technician Section */}
+          <ProductionTechSection />
         </div>
       </main>
 

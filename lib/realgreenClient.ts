@@ -66,6 +66,7 @@ class RealGreenClient {
   }
 
   // Get production data by sales person
+  // DEPRECATED: This method doesn't work correctly - use getProductionBySalesPersonByDateRange instead
   async getProductionBySalesPerson(startDate?: Date, endDate?: Date): Promise<ProgramProductionBySalesPerson[]> {
     const params = new URLSearchParams();
     if (startDate) {
@@ -77,6 +78,12 @@ class RealGreenClient {
 
     const endpoint = `/Reporting/Production/BySalesPerson${params.toString() ? `?${params.toString()}` : ''}`;
     return this.request<ProgramProductionBySalesPerson[]>(endpoint);
+  }
+
+  // Get production data by sales person with DateRange parameter (RECOMMENDED)
+  // DateRange: Today, Yesterday, WeekToDate, MonthToDate, YearToDate, LastYear, Custom
+  async getProductionBySalesPersonByDateRange(dateRange: string = 'YearToDate'): Promise<ProgramProductionBySalesPerson[]> {
+    return this.request<ProgramProductionBySalesPerson[]>(`/Reporting/Production/BySalesPerson?DoneDateRange=${dateRange}`);
   }
 
   // Get cancel statistics by reason
